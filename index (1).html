@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concours Prêt</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14633a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ef;--card:#fff;--line:#d6dfcf;--tx:#12301f;--mut:#5d7365;--g:#1f8a4c;--gd:#14633a;--gold:#c98a00;--ok:#1f8a4c;--ko:#c2412d;--okbg:#dff3e5;--kobg:#fbe3de;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1f15;--card:#14301f;--line:#24472f;--tx:#eaf5ec;--mut:#98b5a2;--g:#4cd081;--gd:#2fae63;--gold:#f5c542;--ok:#4cd081;--ko:#ff8a73;--okbg:#17462b;--kobg:#4a2520;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 96px}
+h1{font-size:28px;line-height:1.1;margin:0 0 4px;font-weight:800}
+h2{font-size:20px;margin:22px 0 10px;font-weight:600}
+p{margin:0}.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--g)}
+button{font:inherit;color:inherit;cursor:pointer}
+.subj{width:100%;text-align:left;margin-bottom:10px;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.subj:focus-visible,.btn:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ico{font-size:26px;width:44px;height:44px;display:grid;place-items:center;background:var(--bg);border-radius:12px}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:17px;background:var(--gold);color:#1b1500}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:600}
+.btn.g{background:var(--g);color:#05200f}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt[disabled]{cursor:default}
+.expl{margin-top:14px;padding:12px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:15px}
+.big{font-size:64px;font-weight:800;line-height:1;margin:18px 0 6px;color:var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tab{flex:1;border:0;background:none;padding:12px 4px;font-weight:600;color:var(--mut)}
+.tab.on{color:var(--g);font-weight:800}
+.q{font-size:21px;font-weight:600;line-height:1.3;margin-top:18px}
+.inp{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:18px;letter-spacing:1px;margin:10px 0}
+.x{border:0;background:none;font-size:15px;color:var(--mut);padding:6px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script src="banque.js"></script>
+<script>
+var D=[{id:"fr",n:"Français",i:"✏️"},{id:"psy",n:"Psychotechnique",i:"🧩"},{id:"ma",n:"Mathématiques",i:"➗"},{id:"cg",n:"Culture générale",i:"🌍"}],FREE=25;
+var CFG={prix:"2 000 FCFA",wa:"22667200308",codes:["BF-2XR9-MMPB","BF-34Z2-F4VU","BF-63Z6-N6JG","BF-82VF-CWEV","BF-A2S2-PJ5U","BF-AXH3-MC38","BF-BN3D-PKTD","BF-CT4W-PKR8","BF-E8EN-KZDE","BF-G4S2-X4PK","BF-H874-H6TS","BF-HRGU-SJQ4","BF-JAS7-8DAQ","BF-JDQ6-YQ39","BF-JR7A-XCK7","BF-KMK6-PSKK","BF-M5VQ-C7WJ","BF-MKZU-XPT3","BF-RFC7-WUDM","BF-T52W-PHTZ","BF-THX8-ZHQA","BF-V7BX-7982","BF-VVR5-VHHN","BF-W2UU-XZN8","BF-W62S-GCPY","BF-W8RT-5ZE9","BF-X9Q7-HRMY","BF-XXB8-T824","BF-ZFKC-KXXZ","BF-ZZ7M-NGME"]};
+var S={dn:{},day:{},streak:0,last:"",sessions:0,pass:false,seen:[]};
+try{var o0=JSON.parse(localStorage.getItem("cp1")||"{}");for(var k0 in o0)S[k0]=o0[k0]}catch(e){}
+function save(){try{localStorage.setItem("cp1",JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)},view="home",Q=null,rc=false;
+var CC=[{id:"ex1",titre:"Exemple : SONABEL, recrutement de 625 agents en CDI",date:"Ouverture annoncée le 7 décembre",texte:"Information à vérifier sur le site officiel de l’employeur avant de t’inscrire.",lien:""}];
+function F(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function td(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dn(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function cnt(id){var n=0,c=0;for(var k in S.dn)if(k.indexOf(id+":")===0){n++;c+=S.dn[k]}return{n:n,c:c}}
+function fseen(id){var n=0;for(var k in S.dn)if(k.indexOf(id+":")===0&&+k.split(":")[1]<FREE)n++;return n}
+function lock(id){return !S.pass&&fseen(id)>=FREE}
+function pool(id){return S.pass?BANK[id]:BANK[id].slice(0,FREE)}
+function uns(){return CC.filter(function(c){return S.seen.indexOf(c.id)<0})}
+function nav(){var t=[["home","Accueil"],["prog","Progrès"],["conc","Concours"+(uns().length?" ●":"")],["pass","Pass"]];$("nav").innerHTML=t.map(function(x){return '<button class="tab'+(view===x[0]?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join("");$("nav").style.display=view==="quiz"||view==="res"?"none":"flex"}
+function go(v){view=v;render()}
+function render(){nav();window.scrollTo(0,0);({home:home,prog:prog,quiz:quiz,res:res,pass:passv,conc:conc})[view]()}
+function home(){var t=0,c=0,all=0;D.forEach(function(d){var x=cnt(d.id);t+=x.n;c+=x.c;all+=BANK[d.id].length});var dd=S.day[td()]||{},pc=t?Math.round(c/t*100):0;
+var h='<h1>Concours Prêt</h1><p class="mut">Prépare ton concours : 5 questions par jour et par matière.</p>';
+h+='<div class="stats"><div class="stat"><b>'+S.streak+'</b><span class="mut">jours de suite</span></div><div class="stat"><b>'+t+'</b><span class="mut">questions</span></div><div class="stat"><b>'+pc+'%</b><span class="mut">réussite</span></div></div>';
+if(!S.pass)h+='<button class="subj" style="margin-top:16px;border-color:var(--gold)" onclick="go(\'pass\')"><b>Essai gratuit : '+FREE+' questions par matière</b><div class="mut">Pass Concours '+CFG.prix+' : plus de '+F(Math.floor(all/100)*100)+' questions.</div></button>';
+h+='<h2>Défi du jour</h2>';
+D.forEach(function(d){var s=dd[d.id];h+='<button class="subj" onclick="start(\''+d.id+'\',1)"><div class="row"><span class="ico">'+d.i+'</span><div style="flex:1"><b>'+d.n+(lock(d.id)?' 🔒':'')+'</b><div class="mut">'+(s!==undefined?'Fait : '+s+'/5 ✅':'5 questions du jour')+'</div></div></div></button>'});
+h+='<h2>Entraînement libre</h2>';
+D.forEach(function(d){var tot=S.pass?BANK[d.id].length:FREE,x=Math.min(S.pass?cnt(d.id).n:fseen(d.id),tot);h+='<button class="subj" onclick="start(\''+d.id+'\',0)"><div class="row sp"><b>'+d.i+' '+d.n+'</b><span class="mut">'+x+' / '+F(tot)+'</span></div><div class="bar"><i style="width:'+Math.round(x/tot*100)+'%"></i></div></button>'});
+$("app").innerHTML=h}
+function start(id,daily){if(lock(id)){go("pass");return}var pl=pool(id),l=[],i;
+if(daily){for(i=0;i<5;i++){var k=(dn()*5+i)%pl.length;l.push({d:id,k:k,q:pl[k]})}}
+else{sh(pl.map(function(_,j){return j})).slice(0,10).forEach(function(k){l.push({d:id,k:k,q:pl[k]})})}
+Q={list:l,i:0,score:0,ans:null,daily:daily?id:null,id:id,ord:{}};view="quiz";render()}
+function quiz(){var it=Q.list[Q.i],q=it.q;if(!Q.ord[Q.i])Q.ord[Q.i]=sh([0,1,2,3]);var o=Q.ord[Q.i];
+var h='<div class="row sp"><button class="x" onclick="quit()">Quitter</button><span class="mut">Question '+(Q.i+1)+' sur '+Q.list.length+'</span></div><div class="bar"><i style="width:'+(Q.i/Q.list.length*100)+'%"></i></div><p class="q">'+q[0]+'</p>';
+o.forEach(function(oi){var c="opt";if(Q.ans!==null){if(oi===q[2])c+=" ok";else if(oi===Q.ans)c+=" ko"}h+='<button class="'+c+'"'+(Q.ans!==null?' disabled':'')+' onclick="pick('+oi+')">'+q[1][oi]+'</button>'});
+if(Q.ans!==null){h+='<div class="expl"><b>'+(Q.ans===q[2]?'Bonne réponse.':'Mauvaise réponse.')+'</b> '+(q[3]||"Réponse : "+q[1][q[2]]+".")+'</div><div style="margin-top:14px"><button class="btn g" onclick="next()">'+(Q.i+1<Q.list.length?'Question suivante':'Voir mon score')+'</button></div>'}
+$("app").innerHTML=h}
+function pick(i){if(Q.ans!==null)return;var it=Q.list[Q.i],ok=i===it.q[2];Q.ans=i;if(ok)Q.score++;S.dn[it.d+":"+it.k]=ok?1:0;save();quiz()}
+function next(){Q.ans=null;Q.i++;if(Q.i>=Q.list.length)finish();else quiz()}
+function finish(){var t=td();if(S.last!==t){var y=new Date(Date.now()-864e5),ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();S.streak=S.last===ys?S.streak+1:1;S.last=t}if(Q.daily){(S.day[t]=S.day[t]||{})[Q.daily]=Q.score}S.sessions++;save();view="res";render()}
+function quit(){view="home";render()}
+function res(){var n=Q.list.length,p=Math.round(Q.score/n*100),m=p>=80?"Excellent. Tu es sur la bonne voie.":p>=50?"Bien. Refais une série pour progresser.":"Continue, chaque série te rapproche du concours.";
+$("app").innerHTML='<h1>Série terminée</h1><div class="big">'+Q.score+'/'+n+'</div><p>'+m+'</p><p class="mut" style="margin-top:6px">Série de '+S.streak+' jour'+(S.streak>1?'s':'')+' de suite.</p>'+(Q.daily?'':'<div style="margin-top:22px"><button class="btn" onclick="start(Q.id,0)">Refaire une série</button></div>')+'<div style="margin-top:10px"><button class="btn sec" onclick="go(\'home\')">Retour à l’accueil</button></div>'}
+function prog(){var h='<h1>Mes progrès</h1><p class="mut">'+S.sessions+' série'+(S.sessions>1?'s':'')+' terminée'+(S.sessions>1?'s':'')+'</p><h2>Par matière</h2>';
+D.forEach(function(d){var x=cnt(d.id),p=x.n?Math.round(x.c/x.n*100):0;h+='<div class="card" style="margin-bottom:10px"><div class="row sp"><b>'+d.i+' '+d.n+'</b><b>'+(x.n?p+'%':'–')+'</b></div><div class="mut">'+x.c+' bonnes réponses sur '+x.n+' vues</div><div class="bar"><i style="width:'+p+'%"></i></div></div>'});
+h+='<div style="margin-top:18px"><button class="btn sec" id="rs" onclick="reset()">Effacer ma progression</button></div>';$("app").innerHTML=h}
+function reset(){var b=$("rs");if(!rc){rc=true;b.textContent="Touche encore pour confirmer";setTimeout(function(){rc=false;if($("rs"))$("rs").textContent="Effacer ma progression"},3000);return}rc=false;S.dn={};S.day={};S.streak=0;S.last="";S.sessions=0;save();prog()}
+function conc(){var h='<h1>Concours</h1><p class="mut">Annonces et infos importantes.</p>';
+CC.forEach(function(c){h+='<div class="card" style="margin-top:12px"><b>'+c.titre+'</b><div class="mut">'+(c.date||"")+'</div><p style="margin-top:8px">'+(c.texte||"")+'</p>'+(c.lien?'<div style="margin-top:10px"><a class="btn g" style="display:block;text-align:center;text-decoration:none" href="'+c.lien+'" target="_blank" rel="noopener">Voir l’avis</a></div>':'')+'</div>'});
+h+='<h2>Notifications</h2><div class="card"><p class="mut">Active les notifications pour être prévenu, à l’ouverture de l’application, quand un nouveau concours est publié.</p><div style="margin-top:10px"><button class="btn sec" onclick="askN()">Activer les notifications</button></div><p id="nm" class="mut" style="margin-top:8px"></p></div>';
+$("app").innerHTML=h;S.seen=CC.map(function(c){return c.id});save();nav()}
+function askN(){if(!window.Notification){$("nm").textContent="Ton navigateur ne gère pas les notifications.";return}Notification.requestPermission().then(function(p){$("nm").textContent=p==="granted"?"Notifications activées.":"Notifications refusées dans ton navigateur."})}
+function ping(){var u=uns();if(u.length&&window.Notification&&Notification.permission==="granted"&&S.nt!==u[0].id&&navigator.serviceWorker){S.nt=u[0].id;save();navigator.serviceWorker.ready.then(function(r){r.showNotification("Nouveau concours",{body:u[0].titre,icon:"icon-192.png"})})}}
+function loadC(){fetch("concours.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.length){CC=j;nav();ping();if(view==="conc")conc()}}).catch(function(){})}
+function passv(){var h='<h1>Pass Concours</h1><p class="mut">Débloque toutes les matières.</p>';
+if(S.pass){h+='<div class="card" style="margin-top:16px"><b>Pass activé ✅</b><p class="mut" style="margin-top:4px">Toutes les matières sont ouvertes. Bonne préparation !</p></div>'}
+else{h+='<div class="card" style="margin-top:16px"><div class="big" style="font-size:38px;margin:0 0 6px">'+CFG.prix+'</div><p>Un seul paiement, accès pour toujours.</p><p class="mut" style="margin-top:6px">Calcul et maths, Logique et les prochaines matières.</p></div>';
+h+='<h2>1. Paie par Mobile Money</h2><p class="mut">Envoie le montant par Orange Money ou Moov, puis demande ton code sur WhatsApp.</p><div style="margin-top:10px"><a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('Bonjour, je veux le Pass Concours Prêt. Voici ma preuve de paiement.')+'">Demander mon code sur WhatsApp</a></div>';
+h+='<h2>2. Entre ton code</h2><input class="inp" id="cd" placeholder="BF-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><button class="btn g" onclick="act()">Activer mon Pass</button><p id="msg" class="mut" style="margin-top:8px"></p>'}
+$("app").innerHTML=h}
+function act(){var v=$("cd").value.trim().toUpperCase();if(CFG.codes.indexOf(v)>-1){S.pass=true;save();passv()}else{$("msg").textContent="Code incorrect. Vérifie-le ou demande-le sur WhatsApp."}}
+
+render();loadC();
+if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
